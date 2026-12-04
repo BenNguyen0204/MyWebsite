@@ -1,0 +1,728 @@
+/* ==========================================================================
+   Ben Nguyen: portfolio styles
+   ========================================================================== */
+
+:root {
+    --black: #020202;
+    --panel: rgba(8, 4, 6, 0.82);
+    --card: #141012;
+    --line: rgba(240, 239, 244, 0.1);
+    --white: #f0eff4;
+    --text: #c9c6cf;
+    --muted: #8f8a96;
+    --wine: #8c223d;
+    --wine-bright: #c2385c;
+    --wine-glow: rgba(194, 56, 92, 0.35);
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    color: var(--white);
+    font-family: var(--font);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed background on its own layer: same look as background-attachment: fixed,
+   but it doesn't repaint on every scroll frame (and it works on iOS) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.75)),
+        url("../img/bg-home.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+/* ---------- Animated gradient headings ---------- */
+h1,
+h2 {
+    margin: 0;
+    line-height: 1.1;
+    color: transparent;
+    background: linear-gradient(180deg, var(--white), var(--wine-bright), var(--white));
+    background-size: 100% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gradientShift 6s ease-in-out infinite;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 800;
+}
+
+h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+p {
+    margin: 0 0 1em;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+@keyframes gradientShift {
+    0%,
+    100% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 0% 100%;
+    }
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-5px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes bob {
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 8px);
+    }
+}
+
+/* ---------- Navigation ---------- */
+.navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 max(24px, calc((100% - 1100px) / 2));
+    background: rgba(2, 2, 2, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--white);
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.brand span {
+    color: var(--wine-bright);
+}
+
+.navLinks {
+    display: flex;
+    gap: 8px;
+}
+
+.navLinks a {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.navLinks a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 3px;
+    background-color: var(--wine-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.navLinks a:hover {
+    color: var(--wine-bright);
+}
+
+.navLinks a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Hero ---------- */
+.mainWrapper {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 80px;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(40px, 7vw, 96px);
+    max-width: 1100px;
+    width: 100%;
+}
+
+.mainLeft {
+    flex-shrink: 0;
+    width: clamp(220px, 28vw, 340px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid var(--white);
+    box-shadow: 0 0 0 10px rgba(140, 34, 61, 0.45), 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.mainRight > p {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.mainRight h1 {
+    margin: 4px 0 6px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.resumeBtn,
+.ghostBtn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--white);
+    border: 2px solid var(--white);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.resumeBtn {
+    background-color: var(--wine);
+}
+
+.ghostBtn {
+    background-color: rgba(2, 2, 2, 0.55);
+}
+
+.resumeBtn:hover,
+.ghostBtn:hover {
+    animation: shake 0.5s;
+    background-color: var(--wine-bright);
+    box-shadow: 0 0 24px var(--wine-glow);
+}
+
+.mediaWrapper {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.media {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background-color: var(--black);
+    border: 2px solid var(--white);
+    border-radius: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.media img {
+    width: 26px;
+    height: 26px;
+    filter: invert(1);
+}
+
+.media:hover {
+    animation: shake 0.5s;
+    border-color: var(--wine-bright);
+    box-shadow: 0 0 20px var(--wine-glow);
+}
+
+.scrollHint {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    font-size: 1.75rem;
+    text-decoration: none;
+    color: var(--white);
+    opacity: 0.7;
+    animation: bob 2s ease-in-out infinite;
+}
+
+/* ---------- Content panel ---------- */
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 clamp(20px, 5vw, 64px);
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--wine);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.wrapper > section {
+    padding: 90px 0;
+    text-align: center;
+}
+
+.wrapper > section + section {
+    border-top: 1px solid var(--line);
+}
+
+.wrapper > section > p {
+    margin: 10px 0 48px;
+    color: var(--muted);
+}
+
+/* ---------- About ---------- */
+.aboutContainer {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    margin-top: 44px;
+}
+
+.aboutLeft {
+    flex: 1;
+    text-align: left;
+}
+
+.aboutRight img {
+    display: block;
+    width: 280px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 6px solid var(--white);
+    box-shadow: 16px 16px 0 var(--wine);
+}
+
+/* ---------- Skills ---------- */
+.mySkills {
+    overflow: hidden;
+}
+
+.mySkills h3 {
+    margin-top: 40px;
+    color: var(--white);
+}
+
+.mySkills h3:first-of-type {
+    margin-top: 0;
+}
+
+.mySkills br {
+    display: none;
+}
+
+.mySkills .skillNames {
+    margin: 6px auto 22px;
+    max-width: 90%;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.slider {
+    overflow: hidden;
+    padding: 12px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Two identical sets of icons; sliding by -50% loops seamlessly at any screen width */
+.skillsList {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--duration, 30s) linear infinite;
+}
+
+.slider:hover .skillsList {
+    animation-play-state: paused;
+}
+
+.mySkills .item {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 12px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.mySkills .item:hover {
+    transform: translateY(-4px);
+    border-color: var(--wine-bright);
+    box-shadow: 0 8px 24px var(--wine-glow);
+}
+
+.mySkills .item img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+}
+
+.mySkills .item img.invert {
+    filter: invert(1);
+}
+
+/* Databases row: too few icons for a slider, so they sit still */
+.staticSkills {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Projects ---------- */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 28px;
+    text-align: left;
+}
+
+.projectCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.projectCard:hover {
+    transform: translateY(-6px);
+    border-color: var(--wine-bright);
+    box-shadow: 0 14px 36px var(--wine-glow);
+}
+
+.projectCard > img,
+.projectBanner {
+    width: 100%;
+    height: 170px;
+    border-bottom: 3px solid var(--wine);
+}
+
+.projectCard > img {
+    display: block;
+    object-fit: cover;
+    object-position: top;
+}
+
+.projectBanner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--white);
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(135deg, var(--wine-bright), var(--wine) 40%, var(--black));
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease-in-out infinite;
+}
+
+.projectCard h3 {
+    margin: 22px 22px 4px;
+    color: var(--white);
+}
+
+.projectMeta {
+    margin: 0 22px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--wine-bright);
+}
+
+.projectCard p {
+    flex: 1;
+    margin: 14px 22px 18px;
+    font-size: 0.95rem;
+}
+
+.projectLinks {
+    display: flex;
+    border-top: 1px solid var(--line);
+}
+
+.projectLinks a {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--white);
+    transition: background-color 0.3s;
+}
+
+.projectLinks a + a {
+    border-left: 1px solid var(--line);
+}
+
+.projectLinks a:hover {
+    background-color: var(--wine);
+}
+
+/* ---------- Contact ---------- */
+.contactList {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contactElement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 16px;
+    text-decoration: none;
+    color: var(--white);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contactElement img {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 8px;
+    filter: invert(1);
+}
+
+.contactLabel {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--wine-bright);
+}
+
+a.contactElement:hover {
+    animation: shake 0.5s;
+    border-color: var(--wine-bright);
+    box-shadow: 0 0 24px var(--wine-glow);
+}
+
+/* ---------- Footer ---------- */
+.siteFooter {
+    padding: 24px;
+    text-align: center;
+    background-color: var(--black);
+    border-top: 1px solid var(--line);
+}
+
+.siteFooter p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Scroll animation (AOS) ---------- */
+[data-aos="fade-up"] {
+    opacity: 0;
+    filter: blur(12px);
+}
+
+[data-aos="fade-up"].aos-animate {
+    opacity: 1;
+    filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    [data-aos] {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .main {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .heroActions,
+    .mediaWrapper {
+        justify-content: center;
+    }
+
+    .aboutContainer {
+        flex-direction: column-reverse;
+        gap: 40px;
+    }
+
+    .wrapper {
+        margin: 0 16px 40px;
+    }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+    .navigation {
+        height: 56px;
+        padding: 0 12px 0 16px;
+    }
+
+    .brand {
+        font-size: 1.25rem;
+    }
+
+    .navLinks {
+        gap: 0;
+    }
+
+    .navLinks a {
+        padding: 8px 7px;
+        font-size: 0.9rem;
+    }
+
+    .navLinks a::after {
+        left: 7px;
+        right: 7px;
+    }
+
+    .scrollHint {
+        display: none;
+    }
+
+    .wrapper > section {
+        padding: 64px 0;
+    }
+
+    .aboutRight img {
+        width: 220px;
+    }
+
+    .mySkills .item {
+        width: 76px;
+        height: 76px;
+        margin: 0 8px;
+        border-radius: 14px;
+    }
+
+    .mySkills .item img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contactList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand {
+        display: none;
+    }
+
+    .navigation {
+        justify-content: center;
+    }
+}
+
+/* Dark logos that disappear on the dark tiles: show them in white */
+.mySkills .item img.whiten {
+    filter: brightness(0) invert(1);
+}
