@@ -4,7 +4,7 @@
 
 :root {
     --black: #020202;
-    --panel: rgba(8, 4, 6, 0.82);
+    --panel: rgba(8, 4, 6, 0.9);
     --card: #141012;
     --line: rgba(240, 239, 244, 0.1);
     --white: #f0eff4;
@@ -62,11 +62,12 @@ a {
     color: inherit;
 }
 
-/* ---------- Animated gradient headings ---------- */
-h1,
-h2 {
+/* ---------- Animated gradient heading (hero) ---------- */
+h1 {
     margin: 0;
     line-height: 1.1;
+    /* room for descenders (y, g, j) so the gradient text isn't clipped */
+    padding-bottom: 0.15em;
     color: transparent;
     background: linear-gradient(180deg, var(--white), var(--wine-bright), var(--white));
     background-size: 100% 300%;
@@ -82,8 +83,12 @@ h1 {
 }
 
 h2 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3rem);
     font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--white);
 }
 
 h3 {
@@ -327,140 +332,158 @@ p {
     background-color: var(--panel);
     border: 1px solid var(--line);
     border-top: 4px solid var(--wine);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
 }
 
 .wrapper > section {
-    padding: 90px 0;
-    text-align: center;
+    padding: 100px 0;
 }
 
 .wrapper > section + section {
     border-top: 1px solid var(--line);
 }
 
-.wrapper > section > p {
-    margin: 10px 0 48px;
+/* Section header: small numbered label, big title, short intro */
+.sectionHead {
+    margin-bottom: 52px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--wine-bright);
+}
+
+.eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background-color: var(--wine-bright);
+}
+
+.sectionHead h2 {
+    display: block;
+}
+
+.sectionIntro {
+    margin: 14px 0 0;
+    max-width: 52ch;
     color: var(--muted);
 }
 
 /* ---------- About ---------- */
-.aboutContainer {
-    display: flex;
-    align-items: center;
+.aboutGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     gap: 56px;
-    margin-top: 44px;
+    align-items: start;
 }
 
-.aboutLeft {
-    flex: 1;
-    text-align: left;
+.aboutText p {
+    max-width: 62ch;
 }
 
-.aboutRight img {
-    display: block;
-    width: 280px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border: 6px solid var(--white);
-    box-shadow: 16px 16px 0 var(--wine);
-}
-
-/* ---------- Skills ---------- */
-.mySkills {
-    overflow: hidden;
-}
-
-.mySkills h3 {
-    margin-top: 40px;
+.aboutText .lead {
+    font-size: 1.2rem;
+    line-height: 1.65;
     color: var(--white);
 }
 
-.mySkills h3:first-of-type {
-    margin-top: 0;
+.facts {
+    margin: 0;
+    padding: 8px 28px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--wine);
 }
 
-.mySkills br {
-    display: none;
+.facts div {
+    padding: 16px 0;
 }
 
-.mySkills .skillNames {
-    margin: 6px auto 22px;
-    max-width: 90%;
-    font-size: 0.95rem;
+.facts div + div {
+    border-top: 1px solid var(--line);
+}
+
+.facts dt {
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--muted);
 }
 
-.slider {
-    overflow: hidden;
-    padding: 12px 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--white);
 }
 
-/* Two identical sets of icons; sliding by -50% loops seamlessly at any screen width */
-.skillsList {
-    display: flex;
-    width: max-content;
-    animation: marquee var(--duration, 30s) linear infinite;
-}
-
-.slider:hover .skillsList {
-    animation-play-state: paused;
-}
-
-.mySkills .item {
-    flex: none;
+/* ---------- Skills ---------- */
+/* Each category is a row: label on the left, logos on the right */
+.skillRow {
     display: grid;
-    place-items: center;
-    width: 96px;
-    height: 96px;
-    margin: 0 12px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.skillRow h3 {
+    padding-top: 9px;
+    font-size: 1.05rem;
+    color: var(--white);
+}
+
+.skillGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skillChip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
     background-color: var(--card);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
 }
 
-.mySkills .item:hover {
-    transform: translateY(-4px);
-    border-color: var(--wine-bright);
-    box-shadow: 0 8px 24px var(--wine-glow);
-}
-
-.mySkills .item img {
-    width: 56px;
-    height: 56px;
+.skillChip img {
+    width: 28px;
+    height: 28px;
     object-fit: contain;
     display: block;
 }
 
-.mySkills .item img.invert {
+.skillChip img.invert {
     filter: invert(1);
 }
 
-/* Databases row: too few icons for a slider, so they sit still */
-.staticSkills {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-@keyframes marquee {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
+/* Dark logos that disappear on the dark tiles: show them in white */
+.skillChip img.whiten {
+    filter: brightness(0) invert(1);
 }
 
 /* ---------- Projects ---------- */
 .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 28px;
     text-align: left;
 }
@@ -480,32 +503,13 @@ p {
     box-shadow: 0 14px 36px var(--wine-glow);
 }
 
-.projectCard > img,
-.projectBanner {
-    width: 100%;
-    height: 170px;
-    border-bottom: 3px solid var(--wine);
-}
-
 .projectCard > img {
     display: block;
+    width: 100%;
+    height: 170px;
     object-fit: cover;
     object-position: top;
-}
-
-.projectBanner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 20px;
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: var(--white);
-    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-    background: linear-gradient(135deg, var(--wine-bright), var(--wine) 40%, var(--black));
-    background-size: 200% 200%;
-    animation: gradientShift 6s ease-in-out infinite;
+    border-bottom: 3px solid var(--wine);
 }
 
 .projectCard h3 {
@@ -568,7 +572,7 @@ p {
     background-color: var(--card);
     border: 1px solid var(--line);
     overflow-wrap: anywhere;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .contactElement img {
@@ -587,7 +591,7 @@ p {
 }
 
 a.contactElement:hover {
-    animation: shake 0.5s;
+    transform: translateY(-4px);
     border-color: var(--wine-bright);
     box-shadow: 0 0 24px var(--wine-glow);
 }
@@ -606,15 +610,39 @@ a.contactElement:hover {
     color: var(--muted);
 }
 
-/* ---------- Scroll animation (AOS) ---------- */
-[data-aos="fade-up"] {
+/* ---------- Scroll reveal ---------- */
+/* Only opacity and translate move: both are GPU-composited, so it stays smooth.
+   translate (not transform) leaves transform free for hover effects. */
+.js [data-reveal] {
     opacity: 0;
-    filter: blur(12px);
+    translate: 0 28px;
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
 }
 
-[data-aos="fade-up"].aos-animate {
+.js .projectCard[data-reveal] {
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.js [data-reveal].is-visible {
     opacity: 1;
-    filter: blur(0);
+    translate: 0 0;
+}
+
+/* Lenis drives the smooth scroll itself, so the CSS one must be off */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+html.lenis-smooth {
+    scroll-behavior: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -629,10 +657,9 @@ a.contactElement:hover {
         transition: none !important;
     }
 
-    [data-aos] {
-        opacity: 1 !important;
-        filter: none !important;
-        transform: none !important;
+    .js [data-reveal] {
+        opacity: 1;
+        translate: none;
     }
 }
 
@@ -648,9 +675,18 @@ a.contactElement:hover {
         justify-content: center;
     }
 
-    .aboutContainer {
-        flex-direction: column-reverse;
-        gap: 40px;
+    .aboutGrid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .skillRow {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .skillRow h3 {
+        padding-top: 0;
     }
 
     .wrapper {
@@ -688,23 +724,29 @@ a.contactElement:hover {
     }
 
     .wrapper > section {
-        padding: 64px 0;
+        padding: 68px 0;
     }
 
-    .aboutRight img {
-        width: 220px;
+    .sectionHead {
+        margin-bottom: 36px;
     }
 
-    .mySkills .item {
-        width: 76px;
-        height: 76px;
-        margin: 0 8px;
-        border-radius: 14px;
+    .aboutText .lead {
+        font-size: 1.1rem;
     }
 
-    .mySkills .item img {
-        width: 44px;
-        height: 44px;
+    .facts {
+        padding: 4px 20px;
+    }
+
+    .skillChip {
+        padding: 7px 13px 7px 9px;
+        font-size: 0.875rem;
+    }
+
+    .skillChip img {
+        width: 24px;
+        height: 24px;
     }
 
     .contactList {
@@ -720,9 +762,4 @@ a.contactElement:hover {
     .navigation {
         justify-content: center;
     }
-}
-
-/* Dark logos that disappear on the dark tiles: show them in white */
-.mySkills .item img.whiten {
-    filter: brightness(0) invert(1);
 }

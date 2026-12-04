@@ -11,7 +11,8 @@
     content="Ben Nguyen: Computing Science (Software Systems) student at Simon Fraser University building full-stack web apps with Flask, PostgreSQL and JavaScript." />
   <link rel="icon" href="assets/img/favicon.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <!-- Hide reveal elements only when JS runs, so the page still shows without it -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
@@ -27,7 +28,7 @@
   </nav>
 
   <!-- HERO -->
-  <header id="home" class="mainWrapper" data-aos="fade-up">
+  <header id="home" class="mainWrapper" data-reveal>
     <div class="main">
       <img class="mainLeft" src="assets/img/profile.png" alt="Portrait of Ben Nguyen">
       <div class="mainRight">
@@ -61,14 +62,18 @@
 
   <main class="wrapper">
     <!-- ABOUT -->
-    <section id="about" class="about" data-aos="fade-up">
-      <h2>About myself</h2>
-      <div class="aboutContainer">
-        <div class="aboutLeft">
-          <p>
+    <section id="about" class="about">
+      <div class="sectionHead" data-reveal>
+        <span class="eyebrow">01 / About</span>
+        <h2>About myself</h2>
+      </div>
+
+      <div class="aboutGrid">
+        <div class="aboutText" data-reveal>
+          <p class="lead">
             Hi there. I'm Hung Vuong (Ben) Nguyen, a Computing Science student majoring in Software Systems at
-            Simon Fraser University (co-op program, expected 2028). I enjoy building things and learning how
-            software works, both from a technical and practical point of view.
+            Simon Fraser University. I enjoy building things and learning how software works, both from a
+            technical and practical point of view.
           </p>
           <p>
             Lately I've been building full-stack web apps with Flask and PostgreSQL: REST APIs, user accounts,
@@ -77,92 +82,112 @@
           </p>
           <p>
             Outside of code, I work as a barista at Gong cha, play basketball at the local gym, and play video
-            games on Steam, CS2 to be specific :>. I speak English and Vietnamese.
+            games on Steam, CS2 to be specific :>.
           </p>
         </div>
-        <div class="aboutRight">
-          <img src="assets/img/profile.png" alt="Photo of Ben Nguyen" loading="lazy">
-        </div>
+
+        <dl class="facts" data-reveal style="--delay: 120ms">
+          <div>
+            <dt>School</dt>
+            <dd>Simon Fraser University</dd>
+          </div>
+          <div>
+            <dt>Program</dt>
+            <dd>Computing Science, Software Systems (co-op)</dd>
+          </div>
+          <div>
+            <dt>Graduating</dt>
+            <dd>2028</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Burnaby, BC, Canada</dd>
+          </div>
+          <div>
+            <dt>Speaks</dt>
+            <dd>English, Vietnamese</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <!-- SKILLS (matches the Technical Skills section of the resume) -->
-    <section id="skills" class="mySkills" data-aos="fade-up">
-      <h2>My Skills</h2>
-      <p><i>"Explore the languages and tools I've learnt so far"</i></p>
-
-      <h3>Languages</h3>
-      <p class="skillNames">Python • Java • C/C++ • JavaScript • SQL • HTML/CSS</p>
-
-      <div class="slider" style="--duration: 28s">
-        <div class="skillsList">
-          <div class="item"><img src="assets/img/tech/python.svg" alt="Python" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/java.svg" alt="Java" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/c.svg" alt="C" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/cpp.svg" alt="C++" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/javascript.svg" alt="JavaScript" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/sql.svg" alt="SQL" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/html5.svg" alt="HTML" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/css.svg" alt="CSS" loading="lazy"></div>
-          <!--Repeat (keeps the loop seamless)-->
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/python.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/java.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/c.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/cpp.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/javascript.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/sql.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/html5.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/css.svg" alt="" loading="lazy"></div>
-        </div>
+    <section id="skills" class="mySkills">
+      <div class="sectionHead" data-reveal>
+        <span class="eyebrow">02 / Skills</span>
+        <h2>My Skills</h2>
+        <p class="sectionIntro">The languages and tools I've learnt so far.</p>
       </div>
 
-      <br>
-      <h3>Tools and Frameworks</h3>
-      <p class="skillNames">Flask • Jinja2 • SQLAlchemy • pytest • Bootstrap 5 • Git/GitHub • GitHub Actions • Render • Linux</p>
-
-      <div class="slider" style="--duration: 34s">
-        <div class="skillsList">
-          <div class="item"><img class="invert" src="assets/img/tech/flask.svg" alt="Flask" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/jinja.svg" alt="Jinja2" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/sqlalchemy.svg" alt="SQLAlchemy" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/pytest.svg" alt="pytest" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/bootstrap.svg" alt="Bootstrap 5" loading="lazy"></div>
-          <div class="item"><img class="whiten" src="assets/img/tech/git.svg" alt="Git" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/github.svg" alt="GitHub" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/github-actions.svg" alt="GitHub Actions" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/render.svg" alt="Render" loading="lazy"></div>
-          <div class="item"><img src="assets/img/tech/linux.svg" alt="Linux" loading="lazy"></div>
-          <!--Repeat (keeps the loop seamless)-->
-          <div class="item" aria-hidden="true"><img class="invert" src="assets/img/tech/flask.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/jinja.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/sqlalchemy.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/pytest.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/bootstrap.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img class="whiten" src="assets/img/tech/git.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/github.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/github-actions.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/render.svg" alt="" loading="lazy"></div>
-          <div class="item" aria-hidden="true"><img src="assets/img/tech/linux.svg" alt="" loading="lazy"></div>
+      <div class="skillRows">
+        <div class="skillRow" data-reveal>
+          <h3>Languages</h3>
+          <ul class="skillGrid">
+            <li class="skillChip"><img src="assets/img/tech/python.svg" alt="" loading="lazy"><span>Python</span></li>
+            <li class="skillChip"><img src="assets/img/tech/java.svg" alt="" loading="lazy"><span>Java</span></li>
+            <li class="skillChip"><img src="assets/img/tech/c.svg" alt="" loading="lazy"><span>C</span></li>
+            <li class="skillChip"><img src="assets/img/tech/cpp.svg" alt="" loading="lazy"><span>C++</span></li>
+            <li class="skillChip"><img src="assets/img/tech/javascript.svg" alt="" loading="lazy"><span>JavaScript</span></li>
+            <li class="skillChip"><img src="assets/img/tech/sql.svg" alt="" loading="lazy"><span>SQL</span></li>
+            <li class="skillChip"><img src="assets/img/tech/html5.svg" alt="" loading="lazy"><span>HTML</span></li>
+            <li class="skillChip"><img src="assets/img/tech/css.svg" alt="" loading="lazy"><span>CSS</span></li>
+          </ul>
         </div>
-      </div>
 
-      <br>
-      <h3>Databases</h3>
-      <p class="skillNames">MySQL • PostgreSQL</p>
+        <div class="skillRow" data-reveal>
+          <h3>Tools and Frameworks</h3>
+          <ul class="skillGrid">
+            <li class="skillChip"><img class="invert" src="assets/img/tech/flask.svg" alt="" loading="lazy"><span>Flask</span></li>
+            <li class="skillChip"><img src="assets/img/tech/jinja.svg" alt="" loading="lazy"><span>Jinja2</span></li>
+            <li class="skillChip"><img src="assets/img/tech/sqlalchemy.svg" alt="" loading="lazy"><span>SQLAlchemy</span></li>
+            <li class="skillChip"><img src="assets/img/tech/pytest.svg" alt="" loading="lazy"><span>pytest</span></li>
+            <li class="skillChip"><img src="assets/img/tech/bootstrap.svg" alt="" loading="lazy"><span>Bootstrap 5</span></li>
+            <li class="skillChip"><img class="whiten" src="assets/img/tech/git.svg" alt="" loading="lazy"><span>Git</span></li>
+            <li class="skillChip"><img src="assets/img/tech/github.svg" alt="" loading="lazy"><span>GitHub</span></li>
+            <li class="skillChip"><img src="assets/img/tech/github-actions.svg" alt="" loading="lazy"><span>GitHub Actions</span></li>
+            <li class="skillChip"><img src="assets/img/tech/render.svg" alt="" loading="lazy"><span>Render</span></li>
+            <li class="skillChip"><img src="assets/img/tech/linux.svg" alt="" loading="lazy"><span>Linux</span></li>
+          </ul>
+        </div>
 
-      <div class="staticSkills">
-        <div class="item"><img class="whiten" src="assets/img/tech/mysql.svg" alt="MySQL" loading="lazy"></div>
-        <div class="item"><img src="assets/img/tech/postgresql.svg" alt="PostgreSQL" loading="lazy"></div>
+        <div class="skillRow" data-reveal>
+          <h3>Databases</h3>
+          <ul class="skillGrid">
+            <li class="skillChip"><img class="whiten" src="assets/img/tech/mysql.svg" alt="" loading="lazy"><span>MySQL</span></li>
+            <li class="skillChip"><img src="assets/img/tech/postgresql.svg" alt="" loading="lazy"><span>PostgreSQL</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- PORTFOLIO -->
-    <section id="portfolio" class="portfolio" data-aos="fade-up">
-      <h2>Projects</h2>
-      <p><i>"Explore the projects I've worked on so far"</i></p>
+    <section id="portfolio" class="portfolio">
+      <div class="sectionHead" data-reveal>
+        <span class="eyebrow">03 / Projects</span>
+        <h2>Projects</h2>
+        <p class="sectionIntro">The projects I've worked on so far.</p>
+      </div>
 
       <div class="projects">
-        <article class="projectCard">
+        <article class="projectCard" data-reveal>
+          <img src="assets/img/projects/triple-double.png" alt="Triple Double Power BI dashboard, Team Overview page" loading="lazy" />
+          <h3>Triple Double: NBA 2025-26 Analytics</h3>
+          <span class="projectMeta">Personal project • Dec 2026</span>
+          <p>
+            Loaded all 1,230 games of the 2025-26 NBA regular season into PostgreSQL with Python and pandas,
+            computed team and player KPIs in SQL (net rating, Four Factors, expected win %, back-to-back impact,
+            rolling player form) and built a three-page Power BI dashboard on top. Team ratings match
+            Basketball-Reference within 0.1 for all 30 teams. Findings are written up in a short report.
+            <br /><br />
+            Stack: Python • pandas • PostgreSQL • SQL • Power BI
+          </p>
+          <div class="projectLinks">
+            <a href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer">Report↘</a>
+            <a href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer">GitHub↘</a>
+          </div>
+        </article>
+
+        <article class="projectCard" data-reveal style="--delay: 120ms">
           <img src="assets/img/projects/todolist.png" alt="To Do List web app on desktop" loading="lazy" />
           <h3>To Do List Web App</h3>
           <span class="projectMeta">Personal project • Nov 2026</span>
@@ -180,41 +205,10 @@
           </div>
         </article>
 
-        <article class="projectCard">
-          <div class="projectBanner" aria-hidden="true">Triple Double</div>
-          <h3>Triple Double: NBA Performance Analytics</h3>
-          <span class="projectMeta">Personal project • In progress</span>
-          <p>
-            A business analytics project that turns NBA game data into KPIs and a Power BI dashboard a front
-            office could act on. Python pulls box scores from the NBA Stats API, pandas cleans them, and SQL views
-            in PostgreSQL compute net rating, true shooting %, rolling player form, back-to-back impact and
-            home/away splits.
-            <br /><br />
-            Stack: Python • pandas • PostgreSQL • SQL • Power BI
-          </p>
-          <div class="projectLinks">
-            <a href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer">GitHub↘</a>
-          </div>
-        </article>
-
-        <article class="projectCard">
-          <div class="projectBanner" aria-hidden="true">CJSF 90.1 FM</div>
-          <h3>CJSF 90.1 FM Database Management System</h3>
-          <span class="projectMeta">CMPT 354, SFU • Jan – Apr 2026</span>
-          <p>
-            Group service-learning project: a MySQL-backed Flask web app for SFU's campus radio station.
-            Co-designed a normalized 21-table schema for members, shows, playsheets, podcasts and donations, data
-            rules with ON DELETE CASCADE / RESTRICT and 3 triggers, and 10 SQL queries (joins, aggregation, nested
-            queries and division) behind the app pages.
-            <br /><br />
-            Stack: Python • Flask • MySQL • SQL
-          </p>
-        </article>
-
-        <article class="projectCard">
-          <div class="projectBanner" aria-hidden="true">Weather App</div>
+        <article class="projectCard" data-reveal style="--delay: 240ms">
+          <img src="assets/img/projects/weather-app-card.png" alt="Weather App showing current conditions for Vancouver" loading="lazy" />
           <h3>Weather App</h3>
-          <span class="projectMeta">Personal project</span>
+          <span class="projectMeta">Personal project • Oct 2026</span>
           <p>
             A Flask app that looks up a city with the OpenWeatherMap API and shows its current weather in °C or °F.
             11 pytest tests with mocked API calls reach 80% coverage, including city-not-found and empty input.
@@ -229,11 +223,14 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact" data-aos="fade-up">
-      <h2>Get in touch</h2>
-      <p><i>"Open to co-op roles and fun projects, feel free to reach out"</i></p>
+    <section id="contact" class="contact">
+      <div class="sectionHead" data-reveal>
+        <span class="eyebrow">04 / Contact</span>
+        <h2>Get in touch</h2>
+        <p class="sectionIntro">Open to co-op roles and fun projects, feel free to reach out.</p>
+      </div>
 
-      <div class="contactList">
+      <div class="contactList" data-reveal>
         <a class="contactElement" href="mailto:bennnguyen.04@gmail.com">
           <img src="assets/img/icons/mail.svg" alt="">
           <span class="contactLabel">Email</span>
@@ -257,14 +254,47 @@
     <p>© 2026 Ben Nguyen • Built with HTML &amp; CSS</p>
   </footer>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
   <script>
-    AOS.init({
-      duration: 900,
-      once: true,
-      offset: 120,
-      easing: 'ease-out-cubic',
-    });
+    (function () {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Reveal: fade + slide up once, when an element scrolls into view
+      var items = document.querySelectorAll("[data-reveal]");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        items.forEach(function (el) { observer.observe(el); });
+      }
+
+      // Smooth, eased scrolling (skipped if Lenis didn't load or the user prefers less motion)
+      if (reduceMotion || typeof Lenis === "undefined") return;
+      var lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // In-page links (nav, buttons) glide to their section, below the fixed nav
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          event.preventDefault();
+          var navHeight = document.querySelector(".navigation").offsetHeight;
+          lenis.scrollTo(target, { offset: target.id === "home" ? 0 : -(navHeight + 16), duration: 1.4 });
+        });
+      });
+    })();
   </script>
 </body>
 
