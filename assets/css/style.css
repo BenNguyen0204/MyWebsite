@@ -479,6 +479,12 @@ p {
     filter: brightness(0) invert(1);
 }
 
+/* Skills without a logo */
+.skillChip.textOnly {
+    padding-left: 16px;
+    min-height: 46px;
+}
+
 /* ---------- Projects ---------- */
 .projects {
     display: grid;
@@ -509,6 +515,30 @@ p {
     object-fit: cover;
     object-position: top;
     border-bottom: 3px solid var(--wine);
+}
+
+/* Stand-in header for projects without a screenshot */
+.projectBanner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 170px;
+    padding: 0 22px;
+    background:
+        radial-gradient(circle at 85% 20%, var(--wine-glow), transparent 60%),
+        linear-gradient(135deg, #1c1216, var(--card));
+    border-bottom: 3px solid var(--wine);
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.projectBanner span {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: var(--white);
 }
 
 .projectCard h3 {
