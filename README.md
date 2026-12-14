@@ -9,7 +9,7 @@ My personal portfolio site, written in HTML and CSS, with AOS for the scroll ani
 ├── index.html            # The page
 ├── assets/
 │   ├── css/style.css     # All styles
-│   ├── docs/             # Resume (PDF / DOCX)
+│   ├── docs/             # Resume (PDF)
 │   └── img/
 │       ├── profile.png   # Portrait
 │       ├── bg-home.jpg   # Page background
