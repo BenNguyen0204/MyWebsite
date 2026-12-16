@@ -1,6 +1,6 @@
 # Ben Nguyen: Personal Website
 
-My personal portfolio site, written in HTML and CSS, with AOS for the scroll animations.
+My personal portfolio site, written in plain HTML and CSS with a bento grid layout and a small script for dark mode.
 
 ## Structure
 
@@ -10,9 +10,9 @@ My personal portfolio site, written in HTML and CSS, with AOS for the scroll ani
 ├── assets/
 │   ├── css/style.css     # All styles
 │   ├── docs/             # Resume (PDF)
+│   ├── fonts/            # Inter and JetBrains Mono (self-hosted)
 │   └── img/
-│       ├── profile.png   # Portrait
-│       ├── bg-home.jpg   # Page background
+│       ├── profile.webp  # Portrait
 │       ├── favicon.png
 │       ├── icons/        # Social and contact icons
 │       ├── tech/         # Language and tool logos

@@ -2,312 +2,287 @@
 <html lang="en">
 
 <head>
-  <title>Ben Nguyen</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#020202" />
+  <title>Ben Nguyen | Aspiring Data Analyst</title>
+  <meta name="theme-color" content="#fbf1e3" />
   <meta name="author" content="Ben Nguyen" />
   <meta name="description"
     content="Ben Nguyen: aspiring data analyst and Computing Science student at Simon Fraser University, working with SQL, Python (pandas) and Power BI." />
+  <!-- Set the theme before the page paints, so dark mode never flashes white -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) { }
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <!-- Hide reveal elements only when JS runs, so the page still shows without it -->
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
+  <a class="skipLink" href="#main">Skip to main content</a>
+
   <!-- NAVIGATION -->
-  <nav class="navigation">
-    <a class="brand" href="#home">BN<span>.</span></a>
-    <div class="navLinks">
-      <a href="#about">About↘</a>
-      <a href="#skills">Skills↘</a>
-      <a href="#portfolio">Portfolio↘</a>
-      <a href="#contact">Contact↘</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header id="home" class="mainWrapper" data-reveal>
-    <div class="main">
-      <img class="mainLeft" src="assets/img/profile.png" alt="Portrait of Ben Nguyen">
-      <div class="mainRight">
-        <p>Hello World! I'm</p>
-        <h1>Ben Nguyen</h1>
-        <p><i>"Aspiring Data Analyst • Computing Science @ SFU"</i></p>
-        <div class="heroActions">
-          <a class="resumeBtn" href="assets/docs/Ben_Nguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume↘</a>
-          <a class="ghostBtn" href="#portfolio">My projects↘</a>
-        </div>
-
-        <div class="mediaWrapper">
-          <a class="media" href="https://www.linkedin.com/in/bennguyen0204/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/linkedin.svg" alt="LinkedIn">
-          </a>
-          <a class="media" href="https://github.com/BenNguyen0204" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/github.svg" alt="GitHub">
-          </a>
-          <a class="media" href="https://leetcode.com/u/DarkShadowMaster/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/leetcode.svg" alt="LeetCode">
-          </a>
-          <a class="media" href="https://www.instagram.com/hung.ng4/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/instagram.svg" alt="Instagram">
-          </a>
-          <a class="media" href="https://open.spotify.com/user/31xriyiu3igcc6nnpq65a2yn52l4" target="_blank" rel="noopener noreferrer">
-            <img src="assets/img/icons/spotify.svg" alt="Spotify">
-          </a>
-        </div>
+  <header class="siteHeader">
+    <nav class="navigation" aria-label="Main">
+      <a class="brand" href="#home" translate="no">Ben Nguyen</a>
+      <div class="navLinks">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg class="iconMoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
+          <svg class="iconSun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        </button>
       </div>
-    </div>
-
-    <a class="scrollHint" href="#about" aria-label="Scroll to About">↓</a>
+    </nav>
   </header>
 
-  <main class="wrapper">
-    <!-- ABOUT -->
-    <section id="about" class="about">
-      <div class="sectionHead" data-reveal>
-        <span class="eyebrow">01 / About</span>
-        <h2>About myself</h2>
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section id="home" class="bento" aria-labelledby="hero-title">
+      <div class="tile tilePeach heroIntro">
+        <h1 id="hero-title"><span>Hi, I’m Ben.</span> I turn raw data into answers.</h1>
+        <div class="heroFoot">
+          <p>Aspiring data analyst studying Computing Science at Simon Fraser University. I’m looking for data analyst
+            co-op roles.</p>
+          <div class="actions">
+            <a class="btn btnPrimary" href="assets/docs/Ben_Nguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+            <a class="btn btnOutline" href="#projects">See Projects</a>
+          </div>
+        </div>
       </div>
 
-      <div class="aboutGrid">
-        <div class="aboutText" data-reveal>
-          <p class="lead">
-            Hi there. I'm Hung Vuong (Ben) Nguyen, a Computing Science student at Simon Fraser University who
-            likes turning raw data into answers. I'm looking for data analyst co-op roles.
-          </p>
-          <p>
-            Most of my recent work is analytics: pulling data from public APIs with Python, cleaning and modelling
-            it in PostgreSQL, writing SQL with CTEs and window functions to compute KPIs, and presenting the
-            results in Power BI dashboards and short insight reports. Courses like Database Systems and
-            Artificial Intelligence give me the foundations behind it.
-          </p>
-          <p>
-            Outside of data, I work as a barista and cashier at Gong cha, play basketball at the local gym, and
-            play video games on Steam, CS2 to be specific :>.
-          </p>
-        </div>
-
-        <dl class="facts" data-reveal style="--delay: 120ms">
-          <div>
-            <dt>School</dt>
-            <dd>Simon Fraser University</dd>
-          </div>
-          <div>
-            <dt>Program</dt>
-            <dd>B.S. Computing Science, Software Systems (co-op)</dd>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <dd>Data analysis, SQL, BI dashboards</dd>
-          </div>
-          <div>
-            <dt>Graduating</dt>
-            <dd>Sep 2028 (expected)</dd>
-          </div>
-          <div>
-            <dt>Based in</dt>
-            <dd>Burnaby, BC, Canada</dd>
-          </div>
-          <div>
-            <dt>Speaks</dt>
-            <dd>English, Vietnamese</dd>
-          </div>
-        </dl>
+      <div class="tile heroPhoto">
+        <img src="assets/img/profile.webp" alt="Portrait of Ben Nguyen" width="800" height="800" fetchpriority="high" />
       </div>
     </section>
 
-    <!-- SKILLS (matches the Technical Skills section of the resume) -->
-    <section id="skills" class="mySkills">
-      <div class="sectionHead" data-reveal>
-        <span class="eyebrow">02 / Skills</span>
-        <h2>My Skills</h2>
-        <p class="sectionIntro">From querying and cleaning data to building dashboards.</p>
-      </div>
-
-      <div class="skillRows">
-        <div class="skillRow" data-reveal>
-          <h3>Data &amp; Analysis</h3>
-          <ul class="skillGrid">
-            <li class="skillChip"><img src="assets/img/tech/sql.svg" alt="" loading="lazy"><span>SQL</span></li>
-            <li class="skillChip"><img src="assets/img/tech/python.svg" alt="" loading="lazy"><span>Python</span></li>
-            <li class="skillChip"><img src="assets/img/tech/pandas.svg" alt="" loading="lazy"><span>pandas</span></li>
-            <li class="skillChip"><img src="assets/img/tech/powerbi.svg" alt="" loading="lazy"><span>Power BI</span></li>
-            <li class="skillChip textOnly"><span>Microsoft Excel</span></li>
-          </ul>
-        </div>
-
-        <div class="skillRow" data-reveal>
-          <h3>Databases</h3>
-          <ul class="skillGrid">
-            <li class="skillChip"><img src="assets/img/tech/postgresql.svg" alt="" loading="lazy"><span>PostgreSQL</span></li>
-            <li class="skillChip"><img class="whiten" src="assets/img/tech/mysql.svg" alt="" loading="lazy"><span>MySQL</span></li>
-            <li class="skillChip"><img src="assets/img/tech/sqlalchemy.svg" alt="" loading="lazy"><span>SQLAlchemy</span></li>
-            <li class="skillChip"><img src="assets/img/tech/neon.svg" alt="" loading="lazy"><span>Neon</span></li>
-            <li class="skillChip textOnly"><span>Schema design &amp; normalization</span></li>
-          </ul>
-        </div>
-
-        <div class="skillRow" data-reveal>
-          <h3>Programming</h3>
-          <ul class="skillGrid">
-            <li class="skillChip"><img src="assets/img/tech/java.svg" alt="" loading="lazy"><span>Java</span></li>
-            <li class="skillChip"><img src="assets/img/tech/c.svg" alt="" loading="lazy"><span>C</span></li>
-            <li class="skillChip"><img src="assets/img/tech/cpp.svg" alt="" loading="lazy"><span>C++</span></li>
-            <li class="skillChip"><img src="assets/img/tech/javascript.svg" alt="" loading="lazy"><span>JavaScript</span></li>
-            <li class="skillChip"><img src="assets/img/tech/html5.svg" alt="" loading="lazy"><span>HTML</span></li>
-            <li class="skillChip"><img src="assets/img/tech/css.svg" alt="" loading="lazy"><span>CSS</span></li>
-          </ul>
-        </div>
-
-        <div class="skillRow" data-reveal>
-          <h3>Tools</h3>
-          <ul class="skillGrid">
-            <li class="skillChip"><img class="whiten" src="assets/img/tech/git.svg" alt="" loading="lazy"><span>Git</span></li>
-            <li class="skillChip"><img src="assets/img/tech/github.svg" alt="" loading="lazy"><span>GitHub</span></li>
-            <li class="skillChip"><img src="assets/img/tech/github-actions.svg" alt="" loading="lazy"><span>GitHub Actions</span></li>
-            <li class="skillChip"><img src="assets/img/tech/pytest.svg" alt="" loading="lazy"><span>pytest</span></li>
-            <li class="skillChip"><img class="invert" src="assets/img/tech/flask.svg" alt="" loading="lazy"><span>Flask</span></li>
-            <li class="skillChip"><img src="assets/img/tech/render.svg" alt="" loading="lazy"><span>Render</span></li>
-            <li class="skillChip"><img src="assets/img/tech/linux.svg" alt="" loading="lazy"><span>Linux</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section id="portfolio" class="portfolio">
-      <div class="sectionHead" data-reveal>
-        <span class="eyebrow">03 / Projects</span>
-        <h2>Projects</h2>
-        <p class="sectionIntro">Data pipelines, SQL analysis and dashboards I've built.</p>
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="sectionHead">
+        <h2 id="projects-title">Projects</h2>
+        <p>Data pipelines, SQL analysis and dashboards I’ve built.</p>
       </div>
 
       <div class="projects">
-        <article class="projectCard" data-reveal>
-          <img src="assets/img/projects/triple-double.png" alt="Triple Double Power BI dashboard, Team Overview page" loading="lazy" />
-          <h3>Triple Double: NBA Performance Analytics</h3>
-          <span class="projectMeta">Personal project • Dec 2026</span>
-          <p>
-            A Python pipeline loads 1,230 games of 2025-26 NBA team and player box scores from the NBA Stats API
-            into PostgreSQL. 9 SQL views (CTEs, LAG, RANK, rolling averages) compute 20+ team and player KPIs,
-            validated against Basketball-Reference within 0.1, and feed a 3-page Power BI dashboard on rest and
-            fatigue, home advantage, team efficiency and player form. The insight report shows home court is worth
-            ~4 net rating points, and a Pythagorean expected-win model flags over- and under-performing teams.
-            <br /><br />
-            Stack: Python • pandas • PostgreSQL • SQL • Power BI
-          </p>
-          <div class="projectLinks">
-            <a href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer">Report↘</a>
-            <a href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer">GitHub↘</a>
+        <article class="tile project">
+          <div class="projectBody">
+            <h3>Triple Double: NBA Performance Analytics</h3>
+            <p class="projectMeta">Personal project, Dec 2026</p>
+            <p>A Python pipeline loads a full season of NBA box scores from the NBA Stats API into PostgreSQL. SQL views with CTEs,
+              LAG, RANK and rolling averages feed a 3-page Power BI dashboard, validated against Basketball-Reference within
+              0.1.</p>
+            <p>Home court turned out to be worth ~4 net rating points, and a Pythagorean expected-win model flags over- and
+              under-performing teams.</p>
+            <dl class="stats">
+              <div><dt>games</dt><dd>1,230</dd></div>
+              <div><dt>KPIs</dt><dd>20+</dd></div>
+              <div><dt>SQL views</dt><dd>9</dd></div>
+            </dl>
+            <ul class="stack" aria-label="Tech stack" translate="no">
+              <li>Python</li><li>pandas</li><li>PostgreSQL</li><li>SQL</li><li>Power BI</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer">Read Report</a>
+              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer" aria-label="View Code for Triple Double on GitHub">View Code</a>
+            </div>
           </div>
+          <img class="projectVisual" src="assets/img/projects/triple-double.webp"
+            alt="Power BI Team Overview page: KPI cards, a scatter plot of actual versus expected win percentage, and league standings"
+            width="1512" height="784" loading="lazy" />
         </article>
 
-        <article class="projectCard" data-reveal style="--delay: 120ms">
-          <div class="projectBanner" aria-hidden="true"><span>780K+</span>licence records</div>
-          <h3>Vancouver Bubble Tea Market Analysis</h3>
-          <span class="projectMeta">Personal project • Dec 2026 – Present</span>
-          <p>
-            A Python pipeline pulls 13 years of City of Vancouver business licence data (780K+ records) from the
-            Open Data API. Merged two datasets with different category systems, mapping 181 historic business
-            types to 94 new ones and removing 2024 licences that were counted twice. Bubble tea shops are found
-            with keyword rules based on the licence categories known chains use, with matches reviewed by hand to
-            measure precision and recall.
-            <br /><br />
-            Stack: Python • pandas • Open Data API
-          </p>
-          <div class="projectLinks">
-            <a href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis" target="_blank" rel="noopener noreferrer">GitHub↘</a>
+        <article class="tile project">
+          <div class="projectBody">
+            <h3>Vancouver Bubble Tea Market Analysis</h3>
+            <p class="projectMeta">Personal project, Dec 2026 – Present</p>
+            <p>A Python pipeline pulls City of Vancouver business licences from the Open Data API. It merges two datasets with
+              different category systems and removes 2024 licences that were counted twice.</p>
+            <p>Keyword rules find the bubble tea shops, and I review matches by hand to measure precision and recall.</p>
+            <dl class="stats">
+              <div><dt>years of data</dt><dd>13</dd></div>
+              <div><dt>old types mapped</dt><dd>181</dd></div>
+              <div><dt>current types</dt><dd>94</dd></div>
+            </dl>
+            <ul class="stack" aria-label="Tech stack" translate="no">
+              <li>Python</li><li>pandas</li><li>Open Data API</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis" target="_blank" rel="noopener noreferrer" aria-label="View Code for Vancouver Bubble Tea Market Analysis on GitHub">View Code</a>
+            </div>
           </div>
+          <p class="projectVisual projectNumber"><span>780K+</span> licence records</p>
         </article>
 
-        <article class="projectCard" data-reveal style="--delay: 240ms">
-          <img src="assets/img/projects/todolist.png" alt="To Do List web app on desktop" loading="lazy" />
-          <h3>To Do List Web App</h3>
-          <span class="projectMeta">Personal project • Nov 2026</span>
-          <p>
-            Turned a vanilla JavaScript app into a full-stack Flask REST API (13 endpoints) with PostgreSQL on
-            Render. User accounts with hashed passwords, CSRF protection, rate limiting and ownership checks
-            against IDOR. 9 pytest tests at 87% coverage, plus daily due-date email reminders sent by a scheduled
-            GitHub Actions workflow.
-            <br /><br />
-            Stack: Python • Flask • PostgreSQL • JavaScript • GitHub Actions
-          </p>
-          <div class="projectLinks">
-            <a href="https://todolist-xaw3.onrender.com" target="_blank" rel="noopener noreferrer">Live demo↘</a>
-            <a href="https://github.com/BenNguyen0204/ToDoList" target="_blank" rel="noopener noreferrer">GitHub↘</a>
+        <article class="tile project">
+          <div class="projectBody">
+            <h3>To Do List Web App</h3>
+            <p class="projectMeta">Personal project, Nov 2026</p>
+            <p>A full-stack app with a Flask REST API and PostgreSQL, deployed on Render. It has user accounts with hashed
+              passwords, CSRF protection, rate limiting and ownership checks against IDOR.</p>
+            <p>A scheduled GitHub Actions workflow emails daily due-date reminders.</p>
+            <dl class="stats">
+              <div><dt>API endpoints</dt><dd>13</dd></div>
+              <div><dt>pytest tests</dt><dd>9</dd></div>
+              <div><dt>test coverage</dt><dd>87%</dd></div>
+            </dl>
+            <ul class="stack" aria-label="Tech stack" translate="no">
+              <li>Python</li><li>Flask</li><li>PostgreSQL</li><li>JavaScript</li><li>GitHub Actions</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btnPrimary" href="https://todolist-xaw3.onrender.com" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
+              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/ToDoList" target="_blank" rel="noopener noreferrer" aria-label="View Code for To Do List on GitHub">View Code</a>
+            </div>
           </div>
+          <img class="projectVisual" src="assets/img/projects/todolist.webp"
+            alt="To Do List web app showing a School list with five colour-coded tasks and due dates"
+            width="1280" height="760" loading="lazy" />
         </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="sectionHead">
+        <h2 id="about-title">About Me</h2>
+      </div>
+
+      <div class="bento">
+        <div class="tile aboutText">
+          <p class="lead">I’m Hung Vuong (Ben) Nguyen, a Computing Science student who likes working with data from the
+            first API call to the final dashboard.</p>
+          <p>Most of my recent work is analytics: pulling data from public APIs with Python, cleaning and modelling it in
+            PostgreSQL, writing SQL to compute KPIs, and presenting the results in Power BI dashboards and short insight
+            reports. Courses like Database Systems and Artificial Intelligence give me the foundations behind it.</p>
+        </div>
+
+        <dl class="tile facts">
+          <div><dt>School</dt><dd>Simon Fraser University</dd></div>
+          <div><dt>Program</dt><dd>B.S. Computing Science, Software Systems (co-op)</dd></div>
+          <div><dt>Graduating</dt><dd>Sep 2028 (expected)</dd></div>
+          <div><dt>Based in</dt><dd>Burnaby, BC, Canada</dd></div>
+          <div><dt>Speaks</dt><dd>English, Vietnamese</dd></div>
+        </dl>
+
+        <div class="tile tileBlue offHours">
+          <h3>Outside of Data</h3>
+          <p>I work as a barista and cashier at Gong cha, play basketball at the local gym, and play video games on Steam,
+            CS2 to be specific :&gt;.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="sectionHead">
+        <h2 id="skills-title">Skills</h2>
+        <p>From querying and cleaning data to building dashboards.</p>
+      </div>
+
+      <div class="skills" translate="no">
+        <div class="tile">
+          <h3>Data &amp; Analysis</h3>
+          <ul class="skillList">
+            <li><img src="assets/img/tech/sql.svg" alt="" width="32" height="32" loading="lazy" /><span>SQL</span></li>
+            <li><img src="assets/img/tech/python.svg" alt="" width="32" height="32" loading="lazy" /><span>Python</span></li>
+            <li><img class="ink" src="assets/img/tech/pandas.svg" alt="" width="32" height="32" loading="lazy" /><span>pandas</span></li>
+            <li><img src="assets/img/tech/powerbi.svg" alt="" width="32" height="32" loading="lazy" /><span>Power BI</span></li>
+            <li><img src="assets/img/tech/excel.svg" alt="" width="32" height="32" loading="lazy" /><span>Microsoft Excel</span></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Databases</h3>
+          <ul class="skillList">
+            <li><img src="assets/img/tech/postgresql.svg" alt="" width="32" height="32" loading="lazy" /><span>PostgreSQL</span></li>
+            <li><img class="darkLogo" src="assets/img/tech/mysql.svg" alt="" width="32" height="32" loading="lazy" /><span>MySQL</span></li>
+            <li><img class="darkLogo" src="assets/img/tech/sqlalchemy.svg" alt="" width="32" height="32" loading="lazy" /><span>SQLAlchemy</span></li>
+            <li><img src="assets/img/tech/neon.svg" alt="" width="32" height="32" loading="lazy" /><span>Neon</span></li>
+            <li><img class="darkLogo" src="assets/img/tech/schema.svg" alt="" width="32" height="32" loading="lazy" /><span>Schema design &amp; normalization</span></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Programming</h3>
+          <ul class="skillList">
+            <li><img src="assets/img/tech/java.svg" alt="" width="32" height="32" loading="lazy" /><span>Java</span></li>
+            <li><img src="assets/img/tech/c.svg" alt="" width="32" height="32" loading="lazy" /><span>C</span></li>
+            <li><img src="assets/img/tech/cpp.svg" alt="" width="32" height="32" loading="lazy" /><span>C++</span></li>
+            <li><img src="assets/img/tech/javascript.svg" alt="" width="32" height="32" loading="lazy" /><span>JavaScript</span></li>
+            <li><img src="assets/img/tech/html5.svg" alt="" width="32" height="32" loading="lazy" /><span>HTML</span></li>
+            <li><img src="assets/img/tech/css.svg" alt="" width="32" height="32" loading="lazy" /><span>CSS</span></li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Tools</h3>
+          <ul class="skillList">
+            <li><img src="assets/img/tech/git.svg" alt="" width="32" height="32" loading="lazy" /><span>Git</span></li>
+            <li><img src="assets/img/tech/github.svg" alt="" width="32" height="32" loading="lazy" /><span>GitHub</span></li>
+            <li><img src="assets/img/tech/github-actions.svg" alt="" width="32" height="32" loading="lazy" /><span>GitHub Actions</span></li>
+            <li><img src="assets/img/tech/pytest.svg" alt="" width="32" height="32" loading="lazy" /><span>pytest</span></li>
+            <li><img class="darkLogo" src="assets/img/tech/flask.svg" alt="" width="32" height="32" loading="lazy" /><span>Flask</span></li>
+            <li><img class="ink" src="assets/img/tech/render.svg" alt="" width="32" height="32" loading="lazy" /><span>Render</span></li>
+            <li><img src="assets/img/tech/linux.svg" alt="" width="32" height="32" loading="lazy" /><span>Linux</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <div class="sectionHead" data-reveal>
-        <span class="eyebrow">04 / Contact</span>
-        <h2>Get in touch</h2>
-        <p class="sectionIntro">Open to data analyst co-op roles and interesting data projects, feel free to reach out.</p>
+    <section id="contact" class="bento contact" aria-labelledby="contact-title">
+      <div class="tile tileWine contactMain">
+        <h2 id="contact-title">Get in Touch</h2>
+        <p>I’m open to data analyst co-op roles and interesting data projects.</p>
+        <a class="email" href="mailto:bennnguyen.04@gmail.com" translate="no">bennnguyen.04@gmail.com</a>
       </div>
 
-      <div class="contactList" data-reveal>
-        <a class="contactElement" href="mailto:bennnguyen.04@gmail.com">
-          <img src="assets/img/icons/mail.svg" alt="">
-          <span class="contactLabel">Email</span>
-          <span>bennnguyen.04@gmail.com</span>
-        </a>
-        <div class="contactElement">
-          <img src="assets/img/icons/location.svg" alt="">
-          <span class="contactLabel">Location</span>
-          <span>Burnaby, BC, Canada</span>
-        </div>
-      </div>
+      <ul class="tile social" aria-label="Profiles" translate="no">
+        <li><a href="https://www.linkedin.com/in/bennguyen0204/" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/linkedin.svg" alt="" width="20" height="20" loading="lazy" />LinkedIn</a></li>
+        <li><a href="https://github.com/BenNguyen0204" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/github.svg" alt="" width="20" height="20" loading="lazy" />GitHub</a></li>
+        <li><a href="https://leetcode.com/u/DarkShadowMaster/" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/leetcode.svg" alt="" width="20" height="20" loading="lazy" />LeetCode</a></li>
+        <li><a href="https://www.instagram.com/hung.ng4/" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/instagram.svg" alt="" width="20" height="20" loading="lazy" />Instagram</a></li>
+        <li><a href="https://open.spotify.com/user/31xriyiu3igcc6nnpq65a2yn52l4" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/spotify.svg" alt="" width="20" height="20" loading="lazy" />Spotify</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="siteFooter">
-    <p>© 2026 Ben Nguyen • Built with HTML &amp; CSS</p>
+    <p>© 2026 Ben Nguyen. Built with HTML, CSS &amp; JavaScript.</p>
   </footer>
 
-  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
   <script>
     (function () {
-      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var root = document.documentElement;
+      var toggle = document.querySelector(".themeToggle");
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      var system = matchMedia("(prefers-color-scheme: dark)");
 
-      // Reveal: fade + slide up once, when an element scrolls into view
-      var items = document.querySelectorAll("[data-reveal]");
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        items.forEach(function (el) { el.classList.add("is-visible"); });
-      } else {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-        items.forEach(function (el) { observer.observe(el); });
+      function apply(theme) {
+        root.dataset.theme = theme;
+        toggle.setAttribute("aria-pressed", String(theme === "dark"));
+        themeColor.content = getComputedStyle(root).getPropertyValue("--surface").trim();
       }
 
-      // Smooth, eased scrolling (skipped if Lenis didn't load or the user prefers less motion)
-      if (reduceMotion || typeof Lenis === "undefined") return;
-      var lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
+      apply(root.dataset.theme);
 
-      // In-page links (nav, buttons) glide to their section, below the fixed nav
-      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        link.addEventListener("click", function (event) {
-          var target = document.querySelector(link.getAttribute("href"));
-          if (!target) return;
-          event.preventDefault();
-          var navHeight = document.querySelector(".navigation").offsetHeight;
-          lenis.scrollTo(target, { offset: target.id === "home" ? 0 : -(navHeight + 16), duration: 1.4 });
-        });
+      toggle.addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        apply(next);
+        try { localStorage.setItem("theme", next); } catch (e) { }
+      });
+
+      // Follow the system setting until the visitor picks a theme
+      system.addEventListener("change", function (event) {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) { }
+        if (!saved) apply(event.matches ? "dark" : "light");
       });
     })();
   </script>
