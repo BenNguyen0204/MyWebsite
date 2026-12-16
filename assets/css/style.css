@@ -58,7 +58,7 @@
     --blue: #24394d;
     --accent: #f29bb0;
     --btn: #b5355a;
-    --btn-hover: #962847;
+    --btn-hover: #c9416a;
     --text: #f5eef0;
     --muted: #b9adb1;
     --line: #382c30;
@@ -241,6 +241,7 @@ main,
     color: inherit;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(140, 34, 61, 0.15);
     transition: background-color 0.2s;
 }
 
@@ -609,11 +610,10 @@ main > section + section {
     overflow-wrap: anywhere;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
-    transition: color 0.2s;
 }
 
 .email:hover {
-    color: #fad4c0;
+    text-decoration-thickness: 4px;
 }
 
 .social {
@@ -749,6 +749,13 @@ main > section + section {
 
     .navLinks a {
         padding: 0 6px;
+    }
+}
+
+/* No page bounce with a mouse or trackpad; phones keep pull-to-refresh */
+@media (pointer: fine) {
+    html {
+        overscroll-behavior-y: none;
     }
 }
 
