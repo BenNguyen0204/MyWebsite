@@ -2,6 +2,8 @@
 
 My personal portfolio site, written in plain HTML and CSS with a bento grid layout and a small script for dark mode.
 
+**Live site:** https://bennguyen0204.github.io/MyWebsite/
+
 ## Structure
 
 ```
