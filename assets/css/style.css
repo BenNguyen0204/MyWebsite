@@ -439,25 +439,6 @@ main > section + section {
     border-radius: var(--radius);
 }
 
-/* Stand-in visual for projects without a screenshot */
-.projectNumber {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--s6);
-    border-color: transparent;
-    background-color: var(--wine);
-    color: #ffffff;
-    font-size: 1.25rem;
-}
-
-.projectNumber span {
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.05em;
-}
-
 .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

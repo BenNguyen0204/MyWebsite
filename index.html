@@ -89,7 +89,7 @@
               <li>Python</li><li>pandas</li><li>PostgreSQL</li><li>SQL</li><li>Power&nbsp;BI</li>
             </ul>
             <div class="actions">
-              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer">Read Report</a>
+              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Triple Double">Read Report</a>
               <a class="btn btnOutline" href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer" aria-label="View Code for Triple Double on GitHub">View Code</a>
             </div>
           </div>
@@ -101,23 +101,28 @@
         <article class="tile project">
           <div class="projectBody">
             <h3>Vancouver Bubble Tea Market Analysis</h3>
-            <p class="projectMeta">Personal project, Dec 2026 – Present</p>
-            <p>A Python pipeline pulls City of Vancouver business licences from the Open Data API. It merges 2 datasets with
-              different category systems and removes 2024 licences that were counted twice.</p>
-            <p>Keyword rules find the bubble tea shops, and I review matches by hand to measure precision and recall.</p>
+            <p class="projectMeta">Personal project, Dec 2026</p>
+            <p>Where should a new bubble tea shop open in Vancouver? I used Python to find the shops in the City’s 2013–2026
+              business licences, checked the list by hand, then matched each shop to a neighbourhood and compared shop counts
+              with the 2021 Census.</p>
+            <p>Mount Pleasant came out as the best candidate: 13,740 young people, only 2 open shops, and 4 of 5 past shops
+              lasted 3 years. Citywide, shop numbers peaked at 62 in 2019 and have since levelled off.</p>
             <dl class="stats">
-              <div><dt>years of data</dt><dd>13</dd></div>
-              <div><dt>old types mapped</dt><dd>181</dd></div>
-              <div><dt>current types</dt><dd>94</dd></div>
+              <div><dt>licence rows</dt><dd>~990K</dd></div>
+              <div><dt>keyword precision</dt><dd>98%</dd></div>
+              <div><dt>of shops last 3 years</dt><dd>67%</dd></div>
             </dl>
             <ul class="stack" aria-label="Tech stack" translate="no">
-              <li>Python</li><li>pandas</li><li>Open Data API</li>
+              <li>Python</li><li>pandas</li><li>GeoPandas</li><li>Jupyter</li><li>Power&nbsp;BI</li>
             </ul>
             <div class="actions">
+              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Vancouver Bubble Tea Market Analysis">Read Report</a>
               <a class="btn btnOutline" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis" target="_blank" rel="noopener noreferrer" aria-label="View Code for Vancouver Bubble Tea Market Analysis on GitHub">View Code</a>
             </div>
           </div>
-          <p class="projectVisual projectNumber"><span>~990K</span> licence records</p>
+          <img class="projectVisual" src="assets/img/projects/bubble-tea.webp"
+            alt="Power BI dashboard naming Mount Pleasant the best candidate for a new bubble tea shop, with shops per year, 3-year survival by area, and shops per 10,000 young people"
+            width="1512" height="870" loading="lazy" />
         </article>
 
         <article class="tile project">
