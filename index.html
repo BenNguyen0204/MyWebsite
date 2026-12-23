@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ben Nguyen | Aspiring Data Analyst</title>
-  <meta name="theme-color" content="#fbf1e3" />
+  <meta name="theme-color" content="#f2f4f7" />
   <meta name="author" content="Ben Nguyen" />
   <meta name="description"
     content="Ben Nguyen: aspiring data analyst and Computing Science student at Simon Fraser University, working with SQL, Python (pandas) and Power BI." />
@@ -19,6 +19,7 @@
     })();
   </script>
   <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -26,14 +27,12 @@
 <body>
   <a class="skipLink" href="#main">Skip to main content</a>
 
-  <!-- NAVIGATION -->
   <header class="siteHeader">
     <nav class="navigation" aria-label="Main">
       <a class="brand" href="#home" translate="no">Ben Nguyen</a>
       <div class="navLinks">
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
         <button class="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false">
           <svg class="iconMoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
@@ -44,211 +43,106 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- HERO -->
-    <section id="home" class="bento" aria-labelledby="hero-title">
-      <div class="tile tilePeach heroIntro">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="heroText">
         <h1 id="hero-title"><span>Hi, I’m Ben.</span> I turn raw data into answers.</h1>
-        <div class="heroFoot">
-          <p>Aspiring data analyst studying Computing Science at Simon Fraser University. I’m looking for data analyst
-            co-op roles.</p>
-          <div class="actions">
-            <a class="btn btnPrimary" href="assets/docs/Ben_Nguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
-            <a class="btn btnOutline" href="#projects">See Projects</a>
-          </div>
+        <p>Computing Science student at Simon Fraser University, looking for data analyst co-op roles.</p>
+        <div class="actions">
+          <a class="btn btnPrimary" href="assets/docs/Ben_Nguyen_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+          <a class="btn btnOutline" href="#projects">See Projects</a>
         </div>
       </div>
-
-      <div class="tile heroPhoto">
-        <img src="assets/img/profile.webp" alt="Portrait of Ben Nguyen" width="800" height="800" fetchpriority="high" />
-      </div>
+      <img class="heroPhoto" src="assets/img/profile.webp" alt="Portrait of Ben Nguyen" width="800" height="800" fetchpriority="high" />
     </section>
 
-    <!-- PROJECTS -->
+    <!-- Each project leads with what it found, not how it was built -->
     <section id="projects" aria-labelledby="projects-title">
-      <div class="sectionHead">
-        <h2 id="projects-title">Projects</h2>
-        <p>Data pipelines, SQL analysis and dashboards I’ve built.</p>
-      </div>
+      <h2 id="projects-title">Projects</h2>
 
-      <div class="projects">
-        <article class="tile project">
-          <div class="projectBody">
-            <h3>Triple Double: NBA Performance Analytics</h3>
-            <p class="projectMeta">Personal project, Dec 2026</p>
-            <p>A Python pipeline loads a full season of NBA box scores from the NBA Stats API into PostgreSQL. SQL views with CTEs,
-              LAG, RANK and rolling averages feed a 3-page Power&nbsp;BI dashboard, validated against Basketball-Reference within
-              0.1.</p>
-            <p>Home court turned out to be worth ~4 net rating points, and a Pythagorean expected-win model flags over- and
-              under-performing teams.</p>
-            <dl class="stats">
-              <div><dt>games</dt><dd>1,230</dd></div>
-              <div><dt>KPIs</dt><dd>20+</dd></div>
-              <div><dt>SQL views</dt><dd>9</dd></div>
-            </dl>
-            <ul class="stack" aria-label="Tech stack" translate="no">
-              <li>Python</li><li>pandas</li><li>PostgreSQL</li><li>SQL</li><li>Power&nbsp;BI</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Triple Double">Read Report</a>
-              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer" aria-label="View Code for Triple Double on GitHub">View Code</a>
-            </div>
+      <article class="project">
+        <img class="projectVisual" src="assets/img/projects/triple-double.webp"
+          alt="Power BI Team Overview page: KPI cards, a scatter plot of actual versus expected win percentage, and league standings"
+          width="1512" height="784" loading="lazy" />
+        <div class="projectBody">
+          <h3>Triple Double: NBA Performance Analytics</h3>
+          <p class="finding">Home court is worth about 4 net rating points.</p>
+          <p>A Python pipeline loads a season of NBA box scores into PostgreSQL; SQL views feed a 3-page Power&nbsp;BI dashboard.</p>
+          <dl class="stats">
+            <div><dt>games</dt><dd>1,230</dd></div>
+            <div><dt>KPIs</dt><dd>20+</dd></div>
+            <div><dt>SQL views</dt><dd>9</dd></div>
+          </dl>
+          <p class="stack" translate="no">Python, pandas, PostgreSQL, Power&nbsp;BI</p>
+          <div class="actions">
+            <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/NBAData/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Triple Double">Read Report</a>
+            <a class="btn btnOutline" href="https://github.com/BenNguyen0204/NBAData" target="_blank" rel="noopener noreferrer" aria-label="View Code for Triple Double on GitHub">View Code</a>
           </div>
-          <img class="projectVisual" src="assets/img/projects/triple-double.webp"
-            alt="Power BI Team Overview page: KPI cards, a scatter plot of actual versus expected win percentage, and league standings"
-            width="1512" height="784" loading="lazy" />
-        </article>
+        </div>
+      </article>
 
-        <article class="tile project">
-          <div class="projectBody">
-            <h3>Vancouver Bubble Tea Market Analysis</h3>
-            <p class="projectMeta">Personal project, Dec 2026</p>
-            <p>Where should a new bubble tea shop open in Vancouver? I used Python to find the shops in the City’s 2013–2026
-              business licences, checked the list by hand, then matched each shop to a neighbourhood and compared shop counts
-              with the 2021 Census.</p>
-            <p>Mount Pleasant came out as the best candidate: 13,740 young people, only 2 open shops, and 4 of 5 past shops
-              lasted 3 years. Citywide, shop numbers peaked at 62 in 2019 and have since levelled off.</p>
-            <dl class="stats">
-              <div><dt>licence rows</dt><dd>~990K</dd></div>
-              <div><dt>keyword precision</dt><dd>98%</dd></div>
-              <div><dt>of shops last 3 years</dt><dd>67%</dd></div>
-            </dl>
-            <ul class="stack" aria-label="Tech stack" translate="no">
-              <li>Python</li><li>pandas</li><li>GeoPandas</li><li>Jupyter</li><li>Power&nbsp;BI</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Vancouver Bubble Tea Market Analysis">Read Report</a>
-              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis" target="_blank" rel="noopener noreferrer" aria-label="View Code for Vancouver Bubble Tea Market Analysis on GitHub">View Code</a>
-            </div>
+      <article class="project">
+        <img class="projectVisual" src="assets/img/projects/bubble-tea.webp"
+          alt="Power BI dashboard naming Mount Pleasant the best candidate for a new bubble tea shop, with shops per year, 3-year survival by area, and shops per 10,000 young people"
+          width="1512" height="870" loading="lazy" />
+        <div class="projectBody">
+          <h3>Vancouver Bubble Tea Market Analysis</h3>
+          <p class="finding">Mount Pleasant is the best spot for a new bubble tea shop.</p>
+          <p>I matched Vancouver business licences to neighbourhoods and compared shop counts with the 2021 Census.</p>
+          <dl class="stats">
+            <div><dt>licence rows</dt><dd>~990K</dd></div>
+            <div><dt>keyword precision</dt><dd>98%</dd></div>
+            <div><dt>shops last 3 years</dt><dd>67%</dd></div>
+          </dl>
+          <p class="stack" translate="no">Python, pandas, GeoPandas, Power&nbsp;BI</p>
+          <div class="actions">
+            <a class="btn btnPrimary" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis/blob/HEAD/docs/insights_report.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Report for Vancouver Bubble Tea Market Analysis">Read Report</a>
+            <a class="btn btnOutline" href="https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis" target="_blank" rel="noopener noreferrer" aria-label="View Code for Vancouver Bubble Tea Market Analysis on GitHub">View Code</a>
           </div>
-          <img class="projectVisual" src="assets/img/projects/bubble-tea.webp"
-            alt="Power BI dashboard naming Mount Pleasant the best candidate for a new bubble tea shop, with shops per year, 3-year survival by area, and shops per 10,000 young people"
-            width="1512" height="870" loading="lazy" />
-        </article>
+        </div>
+      </article>
 
-        <article class="tile project">
-          <div class="projectBody">
-            <h3>To Do List Web App</h3>
-            <p class="projectMeta">Personal project, Nov 2026</p>
-            <p>A full-stack app with a Flask REST API and PostgreSQL, deployed on Render. It has user accounts with hashed
-              passwords, CSRF protection, rate limiting and ownership checks against IDOR.</p>
-            <p>A scheduled GitHub Actions workflow emails daily due-date reminders.</p>
-            <dl class="stats">
-              <div><dt>API endpoints</dt><dd>13</dd></div>
-              <div><dt>pytest tests</dt><dd>9</dd></div>
-              <div><dt>test coverage</dt><dd>87%</dd></div>
-            </dl>
-            <ul class="stack" aria-label="Tech stack" translate="no">
-              <li>Python</li><li>Flask</li><li>PostgreSQL</li><li>JavaScript</li><li>GitHub Actions</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btnPrimary" href="https://todolist-xaw3.onrender.com" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
-              <a class="btn btnOutline" href="https://github.com/BenNguyen0204/ToDoList" target="_blank" rel="noopener noreferrer" aria-label="View Code for To Do List on GitHub">View Code</a>
-            </div>
+      <article class="project">
+        <img class="projectVisual" src="assets/img/projects/todolist.webp"
+          alt="To Do List web app showing a School list with 5 colour-coded tasks and due dates"
+          width="1280" height="760" loading="lazy" />
+        <div class="projectBody">
+          <h3>To Do List Web App</h3>
+          <p class="finding">A full-stack to-do app, live on Render.</p>
+          <p>Flask REST API and PostgreSQL, with user accounts, CSRF protection and daily email reminders.</p>
+          <dl class="stats">
+            <div><dt>API endpoints</dt><dd>13</dd></div>
+            <div><dt>pytest tests</dt><dd>9</dd></div>
+            <div><dt>test coverage</dt><dd>87%</dd></div>
+          </dl>
+          <p class="stack" translate="no">Python, Flask, PostgreSQL, JavaScript</p>
+          <div class="actions">
+            <a class="btn btnPrimary" href="https://todolist-xaw3.onrender.com" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
+            <a class="btn btnOutline" href="https://github.com/BenNguyen0204/ToDoList" target="_blank" rel="noopener noreferrer" aria-label="View Code for To Do List on GitHub">View Code</a>
           </div>
-          <img class="projectVisual" src="assets/img/projects/todolist.webp"
-            alt="To Do List web app showing a School list with 5 colour-coded tasks and due dates"
-            width="1280" height="760" loading="lazy" />
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" aria-labelledby="about-title">
-      <div class="sectionHead">
-        <h2 id="about-title">About Me</h2>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="aboutText">
+        <p class="lead">I’m Hung Vuong (Ben) Nguyen. I like working with data from the first API call to the final dashboard.</p>
+        <p>Outside of data I work as a barista at Gong cha, play basketball at the local gym, and play CS2 on Steam.</p>
       </div>
-
-      <div class="bento">
-        <div class="tile aboutText">
-          <p class="lead">I’m Hung Vuong (Ben) Nguyen, a Computing Science student who likes working with data from the
-            first API call to the final dashboard.</p>
-          <p>Most of my recent work is analytics: pulling data from public APIs with Python, cleaning and modelling it in
-            PostgreSQL, writing SQL to compute KPIs, and presenting the results in Power&nbsp;BI dashboards and short insight
-            reports. Courses like Database Systems and Artificial Intelligence give me the foundations behind it.</p>
-        </div>
-
-        <dl class="tile facts">
-          <div><dt>School</dt><dd>Simon Fraser University</dd></div>
-          <div><dt>Program</dt><dd>B.Sc. Computing Science, Software Systems (co-op)</dd></div>
-          <div><dt>Graduating</dt><dd>Sep 2028 (expected)</dd></div>
-          <div><dt>Based in</dt><dd>Vancouver, BC, Canada</dd></div>
-          <div><dt>Speaks</dt><dd>English, Vietnamese</dd></div>
-        </dl>
-
-        <div class="tile tileBlue offHours">
-          <h3>Outside of Data</h3>
-          <p>I work as a barista and cashier at Gong cha, play basketball at the local gym, and play video games on Steam,
-            CS2 to be specific :&gt;.</p>
-        </div>
-      </div>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>B.Sc. Computing Science (co-op), Simon Fraser University, graduating Sep 2028</dd></div>
+        <div><dt>Based in</dt><dd>Vancouver, BC</dd></div>
+        <div><dt>Data</dt><dd translate="no">SQL, Python, pandas, Power&nbsp;BI, Excel</dd></div>
+        <div><dt>Databases</dt><dd translate="no">PostgreSQL, MySQL, SQLAlchemy, Neon</dd></div>
+        <div><dt>Code</dt><dd translate="no">Java, C, C++, JavaScript, HTML, CSS</dd></div>
+        <div><dt>Tools</dt><dd translate="no">Git, GitHub Actions, pytest, Flask, Linux</dd></div>
+      </dl>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="sectionHead">
-        <h2 id="skills-title">Skills</h2>
-        <p>From querying and cleaning data to building dashboards.</p>
-      </div>
-
-      <div class="skills">
-        <div class="tile">
-          <h3>Data &amp; Analysis</h3>
-          <ul class="skillList" translate="no">
-            <li><img src="assets/img/tech/sql.svg" alt="" width="32" height="32" loading="lazy" /><span>SQL</span></li>
-            <li><img src="assets/img/tech/python.svg" alt="" width="32" height="32" loading="lazy" /><span>Python</span></li>
-            <li><img class="ink" src="assets/img/tech/pandas.svg" alt="" width="32" height="32" loading="lazy" /><span>pandas</span></li>
-            <li><img src="assets/img/tech/powerbi.svg" alt="" width="32" height="32" loading="lazy" /><span>Power&nbsp;BI</span></li>
-            <li><img src="assets/img/tech/excel.svg" alt="" width="32" height="32" loading="lazy" /><span>Microsoft Excel</span></li>
-          </ul>
-        </div>
-
-        <div class="tile">
-          <h3>Databases</h3>
-          <ul class="skillList" translate="no">
-            <li><img src="assets/img/tech/postgresql.svg" alt="" width="32" height="32" loading="lazy" /><span>PostgreSQL</span></li>
-            <li><img class="darkLogo" src="assets/img/tech/mysql.svg" alt="" width="32" height="32" loading="lazy" /><span>MySQL</span></li>
-            <li><img class="darkLogo" src="assets/img/tech/sqlalchemy.svg" alt="" width="32" height="32" loading="lazy" /><span>SQLAlchemy</span></li>
-            <li><img src="assets/img/tech/neon.svg" alt="" width="32" height="32" loading="lazy" /><span>Neon</span></li>
-            <li><img class="darkLogo" src="assets/img/tech/schema.svg" alt="" width="32" height="32" loading="lazy" /><span translate="yes">Schema design &amp; normalization</span></li>
-          </ul>
-        </div>
-
-        <div class="tile">
-          <h3>Programming</h3>
-          <ul class="skillList" translate="no">
-            <li><img src="assets/img/tech/java.svg" alt="" width="32" height="32" loading="lazy" /><span>Java</span></li>
-            <li><img src="assets/img/tech/c.svg" alt="" width="32" height="32" loading="lazy" /><span>C</span></li>
-            <li><img src="assets/img/tech/cpp.svg" alt="" width="32" height="32" loading="lazy" /><span>C++</span></li>
-            <li><img src="assets/img/tech/javascript.svg" alt="" width="32" height="32" loading="lazy" /><span>JavaScript</span></li>
-            <li><img src="assets/img/tech/html5.svg" alt="" width="32" height="32" loading="lazy" /><span>HTML</span></li>
-            <li><img src="assets/img/tech/css.svg" alt="" width="32" height="32" loading="lazy" /><span>CSS</span></li>
-          </ul>
-        </div>
-
-        <div class="tile">
-          <h3>Tools</h3>
-          <ul class="skillList" translate="no">
-            <li><img src="assets/img/tech/git.svg" alt="" width="32" height="32" loading="lazy" /><span>Git</span></li>
-            <li><img src="assets/img/tech/github.svg" alt="" width="32" height="32" loading="lazy" /><span>GitHub</span></li>
-            <li><img src="assets/img/tech/github-actions.svg" alt="" width="32" height="32" loading="lazy" /><span>GitHub Actions</span></li>
-            <li><img src="assets/img/tech/pytest.svg" alt="" width="32" height="32" loading="lazy" /><span>pytest</span></li>
-            <li><img class="darkLogo" src="assets/img/tech/flask.svg" alt="" width="32" height="32" loading="lazy" /><span>Flask</span></li>
-            <li><img class="ink" src="assets/img/tech/render.svg" alt="" width="32" height="32" loading="lazy" /><span>Render</span></li>
-            <li><img src="assets/img/tech/linux.svg" alt="" width="32" height="32" loading="lazy" /><span>Linux</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="bento contact" aria-labelledby="contact-title">
-      <div class="tile tileWine contactMain">
-        <h2 id="contact-title">Get in Touch</h2>
-        <p>I’m open to data analyst co-op roles and interesting data projects.</p>
-        <a class="email" href="mailto:bennnguyen.04@gmail.com" translate="no">bennnguyen.04@gmail.com</a>
-      </div>
-
-      <ul class="tile social" aria-label="Profiles" translate="no">
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Open to data analyst co-op roles.</h2>
+      <a class="email" href="mailto:bennnguyen.04@gmail.com" translate="no">bennnguyen.04@gmail.com</a>
+      <ul class="social" aria-label="Profiles" translate="no">
         <li><a href="https://www.linkedin.com/in/bennguyen0204/" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/linkedin.svg" alt="" width="20" height="20" loading="lazy" />LinkedIn</a></li>
         <li><a href="https://github.com/BenNguyen0204" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/github.svg" alt="" width="20" height="20" loading="lazy" />GitHub</a></li>
         <li><a href="https://leetcode.com/u/DarkShadowMaster/" target="_blank" rel="noopener noreferrer"><img src="assets/img/icons/leetcode.svg" alt="" width="20" height="20" loading="lazy" />LeetCode</a></li>
@@ -259,7 +153,7 @@
   </main>
 
   <footer class="siteFooter">
-    <p>© 2026 Ben Nguyen. Built with HTML, CSS &amp; JavaScript.</p>
+    <p>© 2026 Ben Nguyen</p>
   </footer>
 
   <script>
@@ -272,7 +166,7 @@
       function apply(theme) {
         root.dataset.theme = theme;
         toggle.setAttribute("aria-pressed", String(theme === "dark"));
-        themeColor.content = getComputedStyle(root).getPropertyValue("--surface").trim();
+        themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
       }
 
       apply(root.dataset.theme);
